@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://saudi.ahmadhilal-design.fr/sitemap.xml
