@@ -133,4 +133,33 @@ document.getElementById("ahdCookieAccept").addEventListener("click",function(){c
 document.getElementById("ahdCookieReject").addEventListener("click",function(){choose("rejected")});
 try{new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang","dir"]})}catch(e){}
 })();
-</script><script>(function(){var v=document.getElementById('heroVid'),b=document.getElementById('heroBtn');if(!v||!b)return;var labels={fr:['Mettre la vidéo en pause','Lire la vidéo'],ar:['إيقاف الفيديو','تشغيل الفيديو'],en:['Pause video','Play video'],tr:['Videoyu duraklat','Videoyu oynat']};function upd(){var l=labels[document.documentElement.lang]||labels.ar;var paused=v.paused;b.textContent=paused?'▶':'❚❚';b.title=paused?l[1]:l[0];b.setAttribute('aria-label',paused?l[1]:l[0]);b.dataset.titleKey=paused?'heroPlay':'heroPause';}b.addEventListener('click',function(){if(v.paused){v.play();}else{v.pause();}setTimeout(upd,50);});v.addEventListener('play',upd);v.addEventListener('pause',upd);if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}document.querySelectorAll('.langs button').forEach(function(x){x.addEventListener('click',function(){setTimeout(upd,80);});});upd();})();</script></body></html>
+</script><script>(function(){var v=document.getElementById('heroVid'),b=document.getElementById('heroBtn');if(!v||!b)return;var labels={fr:['Mettre la vidéo en pause','Lire la vidéo'],ar:['إيقاف الفيديو','تشغيل الفيديو'],en:['Pause video','Play video'],tr:['Videoyu duraklat','Videoyu oynat']};function upd(){var l=labels[document.documentElement.lang]||labels.ar;var paused=v.paused;b.textContent=paused?'▶':'❚❚';b.title=paused?l[1]:l[0];b.setAttribute('aria-label',paused?l[1]:l[0]);b.dataset.titleKey=paused?'heroPlay':'heroPause';}b.addEventListener('click',function(){if(v.paused){v.play();}else{v.pause();}setTimeout(upd,50);});v.addEventListener('play',upd);v.addEventListener('pause',upd);if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}document.querySelectorAll('.langs button').forEach(function(x){x.addEventListener('click',function(){setTimeout(upd,80);});});upd();})();</script>
+<!-- Ahmad Hilal Design — mobile side-rail fix (additive, 2026-12-20) -->
+<style id="ahd-rail-mobile-fix">
+
+.ahd-rail-fab{display:none}
+@media(max-width:768px){
+  main{padding-left:16px!important}
+  .siderail{opacity:0!important;pointer-events:none!important;transform:translateY(-50%) translateX(-135%)!important;transition:opacity .25s ease,transform .25s ease!important;z-index:9998!important;max-height:92dvh;overflow-y:auto}
+  body.ahd-rail-open .siderail{opacity:1!important;pointer-events:auto!important;transform:translateY(-50%) translateX(0)!important;box-shadow:0 18px 44px rgba(0,0,0,.45)!important}
+
+  .ahd-rail-fab{display:grid;place-items:center;position:fixed;left:6px;top:50%;transform:translateY(-50%);z-index:9998;width:42px;height:42px;border-radius:50%;border:2px solid #c9a227;background:#3d0a14;color:#ffe9a8;font-size:20px;font-weight:900;line-height:1;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35);padding:0;-webkit-tap-highlight-color:transparent}
+  body.ahd-rail-open .ahd-rail-fab{left:auto;right:10px;top:76px;transform:none}
+}
+</style>
+<button class="ahd-rail-fab" type="button" aria-label="Ahmad Hilal Design network" aria-expanded="false" title="Ahmad Hilal Design">&#8250;</button>
+<script>
+(function(){var fab=document.querySelector('.ahd-rail-fab');if(!fab)return;
+var rail=document.querySelector('.siderail');if(rail&&!rail.id)rail.id='siteRail';if(rail)fab.setAttribute('aria-controls',rail.id);
+function set(open){document.body.classList.toggle('ahd-rail-open',open);fab.setAttribute('aria-expanded',open?'true':'false');fab.innerHTML=open?'\u00d7':'\u203a';}
+fab.addEventListener('click',function(e){e.stopPropagation();set(!document.body.classList.contains('ahd-rail-open'));});
+document.addEventListener('click',function(e){if(!document.body.classList.contains('ahd-rail-open'))return;
+ if(window.innerWidth>768)return;
+ var t=e.target.closest?e.target.closest('.rail-toggle'):null;
+ if(t){e.preventDefault();e.stopPropagation();set(false);return;}
+ if(rail&&!rail.contains(e.target)&&e.target!==fab)set(false);},true);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+window.addEventListener('resize',function(){if(window.innerWidth>768)set(false);});
+})();
+</script>
+</body></html>
