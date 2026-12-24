@@ -1,1 +1,26 @@
-{"name":"دليل خدمات السعودية","short_name":"خدمات السعودية","start_url":".","display":"standalone","background_color":"#fdf8ef","theme_color":"#5b1020","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml"}]}
+{
+  "name": "دليل خدمات السعودية | Ahmad Hilal Design",
+  "short_name": "خدمات السعودية",
+  "description": "كل خدمات المواطن والمقيم في السعودية بمكان واحد.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#fdf8ef",
+  "theme_color": "#5b1020",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Guide des services en Arabie saoudite | Ahmad Hilal Design",
+  "short_name": "Services Arabie",
+  "description": "Tous les services du citoyen et du résident en Arabie saoudite en un seul endroit.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#fdf8ef",
+  "theme_color": "#5b1020",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
